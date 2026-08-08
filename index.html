@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>Brick Breaker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <div class="hud-group">
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-val" id="score">0</span></div>
+      <div class="stat"><span class="stat-label">High</span><span class="stat-val" id="high">0</span></div>
+    </div>
+    <div class="hud-title">Brick Breaker</div>
+    <div class="hud-group right">
+      <div class="stat"><span class="stat-label">Level</span><span class="stat-val" id="level">1</span></div>
+      <div class="stat"><span class="stat-label">Lives</span><span class="stat-val lives" id="lives">● ● ●</span></div>
+      <button class="mini-btn" id="btnPauseTop" title="Pause (P)">Pause</button>
+      <button class="mini-btn" id="btnMute" aria-pressed="false" title="Toggle sound (M)">Sound: on</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <canvas id="game" width="800" height="600" aria-label="Brick Breaker playfield"></canvas>
+
+    <!-- Start menu -->
+    <div class="overlay show" id="ovMenu">
+      <div class="panel">
+        <h1>Brick Breaker</h1>
+        <p class="sub">Clear every brick. Chase power-ups. Keep the ball alive.</p>
+        <div class="menu-stats">
+          <div><span class="ms-label">High score</span><span class="ms-val" id="menuHigh">0</span></div>
+          <div><span class="ms-label">Best level</span><span class="ms-val" id="menuBest">1</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnPlay">New Game</button>
+          <button class="btn" id="btnContinue">Continue</button>
+        </div>
+        <button class="btn ghost" id="btnHelp">How to play</button>
+      </div>
+    </div>
+
+    <!-- Pause -->
+    <div class="overlay" id="ovPause">
+      <div class="panel">
+        <h2>Paused</h2>
+        <div class="btn-row">
+          <button class="btn primary" id="btnResume">Resume</button>
+          <button class="btn" id="btnQuit">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level clear -->
+    <div class="overlay" id="ovLevel">
+      <div class="panel">
+        <h2>Level Clear</h2>
+        <p class="sub">Score <b id="lcScore">0</b>. Next up: level <b id="lcNext">2</b>.</p>
+        <button class="btn primary" id="btnNext">Next Level</button>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div class="overlay" id="ovOver">
+      <div class="panel">
+        <h2>Game Over</h2>
+        <p class="sub">You reached level <b id="goLevel">1</b>.</p>
+        <div class="menu-stats">
+          <div><span class="ms-label">Score</span><span class="ms-val" id="goScore">0</span></div>
+          <div><span class="ms-label">High score</span><span class="ms-val" id="goHigh">0</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnRetry">Play Again</button>
+          <button class="btn" id="btnMenu">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win all designed levels -->
+    <div class="overlay" id="ovWin">
+      <div class="panel">
+        <h2>All Levels Cleared</h2>
+        <p class="sub">You beat every hand-built stage with <b id="winScore">0</b> points. Endless mode never ends and only gets harder.</p>
+        <div class="btn-row">
+          <button class="btn primary" id="btnEndless">Endless Mode</button>
+          <button class="btn" id="btnWinMenu">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help -->
+    <div class="overlay" id="ovHelp">
+      <div class="panel wide">
+        <h2>How to Play</h2>
+        <div class="help-grid">
+          <div class="help-col">
+            <h3>Controls</h3>
+            <ul>
+              <li><b>Move paddle</b>: mouse / touch, or Left and Right arrows (A / D)</li>
+              <li><b>Launch, catch release, shoot</b>: click or Space</li>
+              <li><b>Pause</b>: P or Esc</li>
+              <li><b>Mute</b>: M &nbsp; <b>Help</b>: H</li>
+            </ul>
+            <h3>Bricks</h3>
+            <ul>
+              <li><span class="dot" style="background:#3987e5"></span> Normal: one hit</li>
+              <li><span class="dot" style="background:#199e70"></span> Armored: cracks, takes several hits</li>
+              <li><span class="dot" style="background:#d95926"></span> Explosive: destroys its neighbors</li>
+              <li><span class="dot" style="background:#565651"></span> Steel: unbreakable, just a wall</li>
+            </ul>
+          </div>
+          <div class="help-col">
+            <h3>Power-ups (catch the falling tiles)</h3>
+            <ul>
+              <li><span class="tag" style="background:#3987e5">M</span> Multiball: split into more balls</li>
+              <li><span class="tag" style="background:#199e70">W</span> Wide: stretch the paddle</li>
+              <li><span class="tag" style="background:#d95926">L</span> Laser: click to shoot</li>
+              <li><span class="tag" style="background:#c98500">S</span> Slow: calmer ball speed</li>
+              <li><span class="tag" style="background:#d55181">C</span> Catch: ball sticks, aim then release</li>
+              <li><span class="tag" style="background:#0ca30c">+</span> Life: one extra ball</li>
+            </ul>
+            <p class="tip">Hit the ball with the edge of the paddle to steer it. Chain bricks without touching the paddle to build a score combo.</p>
+          </div>
+        </div>
+        <button class="btn primary" id="btnHelpClose">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="foot">Mouse or arrows to move. Space to launch and shoot. P to pause.</p>
+</div>
+
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
